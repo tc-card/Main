@@ -11,6 +11,12 @@ const TERMS = {
 const fmt = (n) => String(Math.round(n * 10) / 10).replace(/\.0$/, '');
 const $ = (id) => document.getElementById(id);
 
+import { renderBentoCard } from './analytics-bento.js';
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Initialize the Bento Card in the designated container
+  renderBentoCard('analytics-bento-container');
+});
 function initPricing() {
   const buttons = document.querySelectorAll('[data-term]');
   if (!buttons.length) return;

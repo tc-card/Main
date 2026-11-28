@@ -190,22 +190,26 @@
       </div>
     </section>
 
-    <!-- UPDATE ANYTIME + ANALYTICS -->
-    <section class="mx-auto w-full max-w-5xl scroll-mt-24 px-4">
-      <div class="grid items-center gap-8 rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-6 sm:p-10 lg:grid-cols-2">
+      <div class="grid items-center gap-12 rounded-3xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-6 sm:p-10 lg:grid-cols-2">
         <div>
           <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Your details change.<br><span class="text-orange-600">Your card doesn't.</span></h2>
           <p class="mt-4 leading-relaxed text-gray-400">Refresh your photo, links and contact details whenever life or work changes. Your profile updates behind the same cards, and analytics show how many people viewed it and which contact actions they took.</p>
-          <a href="https://edit.tccards.tn" class="mt-6 inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg bg-white/5 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Manage your profiles</a>
+          
+          <ul class="mt-6 grid grid-cols-2 gap-3 text-sm text-gray-300">
+            <li class="flex items-center gap-2 rounded-xl bg-white/[0.04] p-3"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>Live editing</li>
+            <li class="flex items-center gap-2 rounded-xl bg-white/[0.04] p-3"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>Instant sync</li>
+            <li class="flex items-center gap-2 rounded-xl bg-white/[0.04] p-3"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>No reprints</li>
+            <li class="flex items-center gap-2 rounded-xl bg-white/[0.04] p-3"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>Up to 5 cards</li>
+          </ul>
+
+          <a href="https://edit.tccards.tn" class="mt-8 inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-lg bg-orange-600 px-6 text-sm font-semibold text-white transition-colors hover:bg-orange-500"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Manage your profiles</a>
         </div>
-        <ul class="grid grid-cols-1 gap-3 text-sm text-gray-300 sm:grid-cols-2">
-          <li class="flex items-center gap-3 rounded-2xl bg-orange-500/10 p-4 font-medium text-white"><i class="fas fa-chart-line text-orange-300" aria-hidden="true"></i>Profile analytics</li>
-          <li class="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-4"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>Live editing</li>
-          <li class="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-4"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>Instant sync</li>
-          <li class="flex items-center gap-3 rounded-2xl bg-white/[0.04] p-4"><i class="fas fa-check text-emerald-400" aria-hidden="true"></i>No reprints, ever</li>
-        </ul>
+        
+        <!-- NEW BENTO CARD CONTAINER -->
+        <div class="flex justify-center lg:justify-end">
+            <div id="analytics-bento-container" class="w-full max-w-lg"></div>
+        </div>
       </div>
-    </section>
 
     <!-- PRICING -->
     <section id="pricing" class="mx-auto w-full max-w-3xl scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24">
