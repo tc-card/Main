@@ -2,6 +2,59 @@
 import { CONFIG, stylePresets } from "./config.js";
 import { toast, dialog, progress } from "./ui.js";
 
+function setupDirectPreviewPositioning() {
+  const section = document.getElementById("order");
+  const column = document.querySelector(".sticky-preview-column");
+  const frame = document.querySelector(".phone-preview-frame");
+  if (!section || !column || !frame) return;
+
+  const initialSectionTop = section.getBoundingClientRect().top;
+  const naturalTopOffset = frame.getBoundingClientRect().top - initialSectionTop;
+
+  let ticking = false;
+
+  function updatePosition() {
+    ticking = false;
+    const formBounds = section.getBoundingClientRect();
+    const columnBounds = column.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    const frameWidth = 320;
+    const frameHeight = Math.min(640, Math.max(520, viewportHeight - 160));
+    const stickyTop = (viewportHeight - frameHeight) / 2;
+    const naturalTop = formBounds.top + naturalTopOffset;
+    const shouldStick = viewportWidth >= 1024 && naturalTop <= stickyTop && formBounds.bottom > 0;
+
+    if (!shouldStick) {
+      frame.style.position = "";
+      frame.style.left = "";
+      frame.style.top = "";
+      frame.style.width = "";
+      frame.style.height = "";
+      frame.style.zIndex = "";
+      return;
+    }
+
+    frame.style.position = "fixed";
+    frame.style.left = `${columnBounds.left + (columnBounds.width - frameWidth) / 2}px`;
+    frame.style.top = `${Math.min(stickyTop, formBounds.bottom - frameHeight)}px`;
+    frame.style.width = `${frameWidth}px`;
+    frame.style.height = `${frameHeight}px`;
+    frame.style.zIndex = "30";
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updatePosition);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  requestUpdate();
+}
+
 // smooth landing animation on page loading/opening
 const fadeInElements = document.querySelectorAll('.fade-in');
 const FADE_IN_DURATION = '0.5s';
@@ -47,6 +100,7 @@ fadeInElements.forEach(element => {
 document.addEventListener('DOMContentLoaded', () => {
   prefillUsername();
   prefillReferralCode();
+  setupDirectPreviewPositioning();
     requestAnimationFrame(() => {
         fadeInElements.forEach(element => {
             element.style.opacity = '1';
@@ -285,7 +339,11 @@ document.addEventListener("DOMContentLoaded", () => {
       button.classList.add("selected");
 
       const style = stylePresets[button.dataset.style];
-      if (style) document.body.style.background = style.background;
+      if (style) {
+        document.querySelectorAll("[data-card-wrap]").forEach((preview) => {
+          preview.style.background = style.background;
+        });
+      }
     });
   });
 

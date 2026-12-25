@@ -549,9 +549,39 @@
 
     /* ── FORM ── */
     .form-container {
-      max-width: 680px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 1.5rem 4rem;
+    }
+
+    .plan-form-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 680px) 320px;
+      align-items: start;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .free-preview-column {
+      display: none;
+      width: 320px;
+    }
+
+    .free-preview-column {
+      height: 640px;
+    }
+
+    .free-preview-sticky {
+      height: 100%;
+    }
+
+    @media (min-width: 1024px) {
+      .free-preview-column { display: block; }
+    }
+
+    @media (max-width: 1023px) {
+      .plan-form-layout { grid-template-columns: minmax(0,680px); }
+      .free-preview-column { display: none; }
     }
 
     .field-hint {
@@ -791,6 +821,7 @@
       background: rgba(255, 255, 255, 0.05);
     }
   </style>
+  <link rel="stylesheet" href="/plans/preview.css">
 </head>
 
 <body class="fade-in">
@@ -917,7 +948,9 @@
   </section>
   <!-- ─── FORM ─── -->
   <div class="form-container py-8" id="start">
+    <div class="plan-form-layout">
     <div class="rounded-2xl p-6 md:p-8 bg-white/5 backdrop-blur-md">
+      <p class="mb-6 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-gray-300">This is your initial setup. After creating your profile, you can fine-tune your details, links, and appearance in your dashboard.</p>
       <form method="POST" id="data-fill" class="space-y-6">
 
         <!-- 1. PROFILE PICTURE -->
@@ -1051,6 +1084,17 @@
         <p class="text-xs text-center text-gray-500 mt-4">By continuing you agree to our <a href="https://tccards.tn/pp/" class="text-purple-400 hover:text-purple-300 transition-colors">Privacy Policy</a>. Your data is secure.</p>
 
       </form>
+    </div>
+    <aside class="free-preview-column sticky-preview-column" aria-label="Live preview of your card">
+      <div class="free-preview-sticky">
+        <p class="mb-3 text-xs uppercase tracking-wider text-gray-500">Live preview</p>
+        <div class="phone-preview-frame free-preview-frame">
+          <div class="phone-preview-screen free-preview-screen" data-card-wrap style="background: linear-gradient(145deg, rgb(9, 9, 11), rgb(24, 24, 27), rgb(9, 9, 11));">
+            <div data-card-preview class="phone-preview-card"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
     </div>
   </div>
 

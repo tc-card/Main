@@ -79,6 +79,37 @@ li:hover .remove-link-btn { opacity: 1; }
 .hero-feature span   { display: block; font-size: 11px; font-weight: 500; color: rgba(255,255,255,.45); }
 
 /* ============ PHONE PREVIEW ============ */
+.sticky-preview-column {
+  align-self: start;
+}
+
+.sticky-preview-column > div {
+  height: 100%;
+}
+
+.phone-preview-frame {
+  width: 320px;
+  height: 640px;
+  max-height: calc(100vh - 180px);
+  min-height: 520px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 42px;
+  border: 10px solid #18181f;
+  background: #08080d;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55);
+}
+.phone-preview-screen {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 31px;
+  background: #0a0a0f;
+}
+.phone-preview-card {
+  width: 448px;
+  transform: scale(.714);
+  transform-origin: top left;
+}
 .phone-visual {
   position: relative; display: flex; align-items: center; justify-content: center;
   min-height: 500px;

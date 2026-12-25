@@ -1,0 +1,34 @@
+.phone-preview-frame {
+  box-sizing: border-box;
+  width: 320px;
+  height: min(640px, max(520px, calc(100vh - 160px)));
+  min-height: 0;
+  max-height: none;
+  flex: 0 0 320px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 10px solid #18181f;
+  border-radius: 42px;
+  background: #08080d;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+}
+
+.phone-preview-screen {
+  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 31px;
+  background: #0a0a0f;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 22px 10px 16px;
+}
+
+.phone-preview-card {
+  width: 448px;
+  height: fit-content;
+  flex: 0 0 448px;
+  transform: scale(.642857);
+  transform-origin: top center;
+}

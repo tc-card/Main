@@ -1,5 +1,59 @@
 // main.js – Free Plan
 import { CONFIG, stylePresets } from "./config.js";
+import { renderCardHtml } from "../basic/renderer.js";
+
+function setupDirectPreviewPositioning() {
+  const section = document.getElementById("start");
+  const column = document.querySelector(".free-preview-column");
+  const frame = document.querySelector(".free-preview-frame");
+  if (!section || !column || !frame) return;
+
+  const initialSectionTop = section.getBoundingClientRect().top;
+  const naturalTopOffset = frame.getBoundingClientRect().top - initialSectionTop;
+
+  let ticking = false;
+
+  function updatePosition() {
+    ticking = false;
+    const formBounds = section.getBoundingClientRect();
+    const columnBounds = column.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+
+    const frameWidth = 320;
+    const frameHeight = Math.min(640, Math.max(520, viewportHeight - 160));
+    const stickyTop = (viewportHeight - frameHeight) / 2;
+    const naturalTop = formBounds.top + naturalTopOffset;
+    const shouldStick = viewportWidth >= 1024 && naturalTop <= stickyTop && formBounds.bottom > 0;
+
+    if (!shouldStick) {
+      frame.style.position = "";
+      frame.style.left = "";
+      frame.style.top = "";
+      frame.style.width = "";
+      frame.style.height = "";
+      frame.style.zIndex = "";
+      return;
+    }
+
+    frame.style.position = "fixed";
+    frame.style.left = `${columnBounds.left + (columnBounds.width - frameWidth) / 2}px`;
+    frame.style.top = `${Math.min(stickyTop, formBounds.bottom - frameHeight)}px`;
+    frame.style.width = `${frameWidth}px`;
+    frame.style.height = `${frameHeight}px`;
+    frame.style.zIndex = "30";
+  }
+
+  function requestUpdate() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(updatePosition);
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  requestUpdate();
+}
 
 // smooth landing animation on page loading/opening
 const fadeInElements = document.querySelectorAll('.fade-in');
@@ -31,6 +85,7 @@ fadeInElements.forEach(element => {
 // Fade in elements when DOM is ready 
 document.addEventListener('DOMContentLoaded', () => {
   prefillUsername();
+  setupDirectPreviewPositioning();
     requestAnimationFrame(() => {
         fadeInElements.forEach(element => {
             element.style.opacity = '1';
@@ -85,6 +140,48 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
   }
+
+  // ─── LIVE PHONE PREVIEW ──────────────────────────────────
+  const previewWrap = document.querySelector(".free-preview-screen[data-card-wrap]");
+  const previewSlot = document.querySelector(".free-preview-screen [data-card-preview]");
+
+  function updateFreePreview() {
+    if (!previewSlot) return;
+
+    const links = Array.from(document.querySelectorAll('input[name="social-links[]"]'))
+      .map((input) => input.value.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+    const defaultAvatar = "https://tccards.tn/Assets/150.png";
+    const avatar = elements.profilePicture.currentSrc || elements.profilePicture.src;
+    const selectedPreset = document.querySelector(".style-preset.selected")?.dataset.style || "corporateGradient";
+
+    if (previewWrap && stylePresets[selectedPreset]) {
+      previewWrap.style.background = stylePresets[selectedPreset].background;
+    }
+
+    previewSlot.innerHTML = renderCardHtml({
+      name: elements.userName.value.trim() || "Your Name",
+      tagline: elements.userTagline.value.trim() || "Your tagline",
+      link: elements.userLink.value.trim() || "yourname",
+      email: elements.userEmail.value.trim() || "you@example.com",
+      phone: elements.userPhone.value.trim(),
+      address: elements.userAddress.value.trim(),
+      profilePic: avatar === defaultAvatar ? "" : avatar,
+      socialLinks: links.length ? links : ["linkedin.com/in/yourname", "instagram.com/yourname"],
+    }, { theme: "dark", interactive: false });
+  }
+
+  [elements.userName, elements.userTagline, elements.userLink, elements.userEmail, elements.userPhone, elements.userAddress].forEach((input) => {
+    input?.addEventListener("input", updateFreePreview);
+  });
+  elements.dynamicLinks?.addEventListener("input", updateFreePreview);
+  elements.dynamicLinks?.addEventListener("click", updateFreePreview);
+  new MutationObserver(updateFreePreview).observe(elements.profilePicture, {
+    attributes: true,
+    attributeFilter: ["src"],
+  });
+  updateFreePreview();
 
   // ─── LIVE COUNTER ────────────────────────────────────────
   async function loadLiveCounter() {
@@ -218,7 +315,12 @@ document.addEventListener("DOMContentLoaded", () => {
         .forEach((btn) => btn.classList.remove("selected"));
       button.classList.add("selected");
       const style = stylePresets[button.dataset.style];
-      if (style) document.body.style.background = style.background;
+      if (style) {
+        document.querySelectorAll("[data-card-wrap]").forEach((preview) => {
+          preview.style.background = style.background;
+        });
+      }
+      updateFreePreview();
     });
   });
 

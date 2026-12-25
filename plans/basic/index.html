@@ -37,6 +37,7 @@
     <link rel="shortcut icon" href="/Assets/fav.ico" type="image/x-icon">
 
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/plans/preview.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>tailwind.config = { theme: { extend: { colors: { 'brand-blue': '#3ABEF9' } } } };</script>
@@ -233,7 +234,7 @@
     </section>
 
     <!-- FORM -->
-    <section id="order" class="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pb-16 sm:px-6">
+    <section id="order" class="mx-auto w-full max-w-6xl scroll-mt-28 px-4 pb-16 pt-24 sm:px-6 sm:pt-28">
       <div class="mb-8 text-center">
         <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">Create your digital card</h2>
         <p class="mt-3 text-gray-400">Takes about two minutes. Fields marked <span class="text-red-400">*</span> are required. You pay on delivery.</p>
@@ -376,12 +377,14 @@
           </form>
         </div>
 
-        <!-- live preview (desktop): the real card renderer -->
-        <aside class="hidden lg:block" aria-label="Live preview of your card">
-          <div class="sticky top-28">
+        <!-- live preview (desktop): fixed-height phone frame -->
+        <aside class="hidden lg:block sticky-preview-column" aria-label="Live preview of your card">
+          <div>
             <p class="mb-3 text-xs uppercase tracking-wider text-gray-500">Live preview</p>
-            <div data-card-wrap class="overflow-hidden rounded-3xl p-3" style="background: linear-gradient(145deg, rgb(9,9,11), rgb(24,24,27), rgb(9,9,11));">
-              <div data-card-preview class="w-[28rem] [zoom:0.74]"></div>
+            <div class="phone-preview-frame">
+              <div class="phone-preview-screen" data-card-wrap style="background: linear-gradient(145deg, rgb(9, 9, 11), rgb(24, 24, 27), rgb(9, 9, 11));">
+                <div data-card-preview class="phone-preview-card"></div>
+              </div>
             </div>
           </div>
         </aside>
