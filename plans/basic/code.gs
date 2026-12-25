@@ -14,6 +14,14 @@ const REFERRAL_CODES = [
     type: "event",
     value: "AI MEET TN",
     label: "GMC MEET AI&STARTUP"
+  },
+  {
+    code: "0FREE",
+    validFrom: "2026-01-01",
+    validTo: "2030-12-31",
+    type: "discount",
+    value: "100% OFF",
+    label: "Free basic card promotion"
   }
 ];
 

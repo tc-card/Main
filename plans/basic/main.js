@@ -23,6 +23,20 @@ function prefillUsername() {
   if (input && username && !input.value) input.value = username;
 }
 
+function getReferralCodeFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  return (params.get('referral-code') || params.get('referralCode') || '').trim();
+}
+
+function prefillReferralCode() {
+  const input = document.getElementById('referral-code');
+  const referralCode = getReferralCodeFromUrl();
+  if (!input || !referralCode) return;
+
+  input.value = referralCode.toUpperCase();
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
 // Initial setup - hide elements before animation
 fadeInElements.forEach(element => {
     element.style.opacity = '0';
@@ -32,6 +46,7 @@ fadeInElements.forEach(element => {
 // Fade in elements when DOM is ready 
 document.addEventListener('DOMContentLoaded', () => {
   prefillUsername();
+  prefillReferralCode();
     requestAnimationFrame(() => {
         fadeInElements.forEach(element => {
             element.style.opacity = '1';
